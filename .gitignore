@@ -1,23 +1,12 @@
-# Secrets - NEVER commit these
-.env
-*.pem
-*.key
-
-# Python
-venv/
-.venv/
 __pycache__/
 *.py[cod]
+*.class
 .pytest_cache/
+venv/
+.venv/
+.env
+*.db
 .coverage
 htmlcov/
-
-# Local database
-*.db
-*.sqlite3
-
-# Editors and OS
-.vscode/
-.idea/
-.DS_Store
-Thumbs.db
+dist/
+build/
