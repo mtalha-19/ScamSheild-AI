@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Ctext y=%27.9em%27 font-size=%2790%27%3E%F0%9F%9B%A1%EF%B8%8F%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/style.css">
+<title>Dashboard &ndash; ScamShield AI</title>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header"><nav class="nav" aria-label="Main">
+  <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">S</span>ScamShield AI</a>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="scanner.html">Scanner</a></li>
+    <li><a href="dashboard.html">Dashboard</a></li>
+  </ul>
+</nav></header>
+<main id="main">
+  <h1>Dashboard</h1>
+  <p class="lead">Statistics and history of the scans made with this installation.</p>
+  <div class="btn-row" style="margin:1rem 0">
+    <button class="btn secondary" id="refresh" type="button">Refresh</button>
+    <label class="meta" for="limit" style="margin:0;align-self:center">Show last</label>
+    <select id="limit" style="width:auto"><option>10</option><option selected>20</option><option>50</option><option>100</option></select>
+  </div>
+ 
+  <div id="dash-loading" class="loading-line hidden" role="status"><span class="spinner" aria-hidden="true"></span><span>Loading&hellip;</span></div>
+  <div id="dash-error" class="alert error hidden" role="alert"><span id="dash-error-text"></span>
+    <button class="btn secondary" id="retry" type="button" style="margin-left:.8rem">Try again</button></div>
+ 
+  <section class="grid cols-5" aria-label="Totals">
+    <div class="card stat"><div class="num" id="stat-total">0</div><div class="muted">Total scans</div></div>
+    <div class="card stat"><div class="num high" id="stat-high">0</div><div class="muted">High risk</div></div>
+    <div class="card stat"><div class="num suspicious" id="stat-suspicious">0</div><div class="muted">Suspicious</div></div>
+    <div class="card stat"><div class="num low" id="stat-low">0</div><div class="muted">Low risk</div></div>
+    <div class="card stat"><div class="num inconclusive" id="stat-inconclusive">0</div><div class="muted">Inconclusive</div></div>
+  </section>
+ 
+  <p id="chart-note" class="alert info hidden"></p>
+  <section class="grid cols-3" style="margin-top:1rem" aria-label="Charts">
+    <div class="card"><h2>Results by risk level</h2><div class="chart-box"><canvas id="chart-levels" role="img" aria-label="Doughnut chart of scans by risk level"></canvas></div></div>
+    <div class="card"><h2>Scans by type</h2><div class="chart-box"><canvas id="chart-types" role="img" aria-label="Bar chart of link and message scans"></canvas></div></div>
+  </section>
+ 
+  <section class="section" aria-labelledby="hist">
+    <h2 id="hist">Scan history</h2><p class="meta" id="history-count"></p>
+    <div class="card table-wrap">
+      <table><thead><tr><th>ID</th><th>Type</th><th>Input</th><th>Result</th><th>When</th></tr></thead>
+        <tbody id="history-body"><tr><td colspan="5" class="empty">Loading&hellip;</td></tr></tbody></table>
+    </div>
+  </section>
+</main>
+<footer>ScamShield AI &mdash; a risk-assessment assistant. It cannot guarantee that a link or message is safe.</footer>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+<script src="js/app.js"></script>
+<script src="js/dashboard.js"></script>
+</body>
+</html>

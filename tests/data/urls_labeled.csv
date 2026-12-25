@@ -1,0 +1,60 @@
+text,label,notes
+https://www.wikipedia.org/,0,legitimate
+https://docs.python.org/3/library/,0,legitimate
+https://github.com/python/cpython,0,legitimate
+https://www.google.com/search?q=weather,0,legitimate
+https://mail.google.com/mail/u/0/,0,legitimate
+https://www.paypal.com/signin,0,legitimate
+https://accounts.google.com/,0,legitimate
+https://www.microsoft.com/en-us/,0,legitimate
+https://www.amazon.com/,0,legitimate
+https://stackoverflow.com/questions/,0,legitimate
+https://www.bbc.com/news,0,legitimate
+https://www.dawn.com/,0,legitimate
+https://www.hbl.com/,0,legitimate
+https://www.nadra.gov.pk/,0,legitimate
+https://fastapi.tiangolo.com/,0,legitimate
+https://www.youtube.com/watch?v=abc123,0,legitimate
+https://en.wikipedia.org/wiki/Phishing,0,legitimate
+https://www.apple.com/iphone/,0,legitimate
+https://www.facebook.com/login,0,legitimate
+https://example.com/,0,legitimate
+http://192.168.10.5/bank/login.php,1,synthetic scam-like (reserved test domains)
+http://paypal-secure-login.example.test/verify,1,synthetic scam-like (reserved test domains)
+https://paypa1.com/signin,1,synthetic scam-like (reserved test domains)
+https://amazom.com/account/update,1,synthetic scam-like (reserved test domains)
+https://google.com@evil.example/login,1,synthetic scam-like (reserved test domains)
+http://3232235777/pay,1,synthetic scam-like (reserved test domains)
+https://secure-hbl-verify.example.test/login,1,synthetic scam-like (reserved test domains)
+https://login.verify.account.update.example.top/auth,1,synthetic scam-like (reserved test domains)
+https://xn--pypal-4ve.com/signin,1,synthetic scam-like (reserved test domains)
+http://easypaisa-reward.example.test/claim?cnic=1,1,synthetic scam-like (reserved test domains)
+https://netflix-billing-update.example.test/pay,1,synthetic scam-like (reserved test domains)
+https://example.com/redirect?url=http://evil.example/login,1,synthetic scam-like (reserved test domains)
+https://files.example.test/invoice.exe,1,synthetic scam-like (reserved test domains)
+https://dhl-parcel-fee.example.test/pay,1,synthetic scam-like (reserved test domains)
+http://jazzcash-bonus.example.test:8080/verify,1,synthetic scam-like (reserved test domains)
+https://account-verify-secure-login-update.example.top/,1,synthetic scam-like (reserved test domains)
+https://microsoft-support-alert.example.test/call,1,synthetic scam-like (reserved test domains)
+https://facebok-login.example.test/,1,synthetic scam-like (reserved test domains)
+https://binance-airdrop.example.test/claim,1,synthetic scam-like (reserved test domains)
+https://bit.ly/3xYz9Qa,1,synthetic scam-like (reserved test domains)https://docs.python.org/3/library/csv.html,0,Official Python documentation
+https://developer.mozilla.org/en-US/docs/Web/HTTP,0,Mozilla developer docs
+https://www.bbc.com/news,0,News homepage
+https://www.ietf.org/rfc/rfc9110.txt,0,HTTP RFC specification
+https://www.openstack.org/,0,OpenStack project site
+https://rust-lang.org/,0,Official Rust site
+https://www.kernel.org/,0,Linux kernel archive
+https://www.w3.org/TR/,0,W3C technical reports
+https://www.gnu.org/software/bash/,0,GNU Bash documentation
+https://www.postgresql.org/docs/,0,PostgreSQL documentation
+http://10.0.0.45/admin-panel,1,Private IP with admin keyword
+http://172.16.0.10/verify-account,1,Private IP with verify keyword
+https://secure-login.bank-check.example.test/auth,1,Synthetic lookalike subdomain in .test
+https://update-security.account-alert.example.test/reset,1,Synthetic urgency path in .test
+http://login.example.com@198.51.100.22/session,1,Userinfo host trick with test IP
+https://bit.ly/3xFakeDemo123,1,URL shortener pattern in synthetic set
+https://free-gift-claim.example.test/reward.exe,1,Suspicious lure plus executable extension
+https://auth.example.test/?redirect=http://evil.example.test/login,1,Open redirect parameter pattern
+https://g00gle-verify.example.test/signin,1,Lookalike brand token in .test domain
+https://invoice-urgent.example.test/download.zip,1,Urgency keyword plus archive download

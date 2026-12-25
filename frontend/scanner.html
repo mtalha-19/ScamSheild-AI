@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Ctext y=%27.9em%27 font-size=%2790%27%3E%F0%9F%9B%A1%EF%B8%8F%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/style.css">
+<title>Scanner &ndash; ScamShield AI</title>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header"><nav class="nav" aria-label="Main">
+  <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">S</span>ScamShield AI</a>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="scanner.html">Scanner</a></li>
+    <li><a href="dashboard.html">Dashboard</a></li>
+  </ul>
+</nav></header>
+<main id="main">
+  <h1>Scanner</h1>
+  <p class="lead">Check a suspicious link or message. Do not paste passwords, card numbers or other private details. Links may be looked up in external threat-intelligence services.</p>
+ 
+  <section class="card" style="margin-top:1.2rem" aria-labelledby="scan-title">
+    <h2 id="scan-title" class="hidden">Scan form</h2>
+    <div class="tabs" role="tablist" aria-label="What do you want to check?">
+      <button class="tab" role="tab" id="tab-url" aria-selected="true" aria-controls="panel-url">Link</button>
+      <button class="tab" role="tab" id="tab-message" aria-selected="false" aria-controls="panel-message" tabindex="-1">Message</button>
+    </div>
+ 
+    <div id="panel-url" role="tabpanel" aria-labelledby="tab-url">
+      <form id="url-form" novalidate>
+        <label for="url-input">Link to check</label>
+        <input id="url-input" type="text" inputmode="url" autocomplete="off" spellcheck="false"
+               placeholder="https://example.com/login" maxlength="2200">
+        <div class="form-actions"><button class="btn" type="submit" data-scan>Check link</button></div>
+      </form>
+    </div>
+ 
+    <div id="panel-message" role="tabpanel" aria-labelledby="tab-message" class="hidden">
+      <form id="message-form" novalidate>
+        <label for="message-input">Message to check</label>
+        <textarea id="message-input" placeholder="Paste the email, SMS or chat message here"></textarea>
+        <div class="field-row"><span>Maximum 5000 characters</span><span id="message-counter" class="counter" aria-live="polite">0 / 5000</span></div>
+        <div class="form-actions">
+          <div><label for="language" class="meta" style="margin:0">Language</label>
+            <select id="language"><option value="en">English</option><option value="ur">Urdu / Roman Urdu</option>
+              <option value="ar">Arabic</option><option value="es">Spanish</option><option value="fr">French</option></select></div>
+          <button class="btn" type="submit" data-scan>Check message</button>
+        </div>
+      </form>
+    </div>
+ 
+    <div id="error-box" class="alert error hidden" role="alert"></div>
+    <div id="loading" class="loading-line hidden" role="status"><span class="spinner" aria-hidden="true"></span>
+      <span>Checking&hellip; this can take a few seconds.</span></div>
+  </section>
+ 
+  <section id="result" class="result hidden" aria-live="polite"></section>
+ 
+  <section class="section" aria-labelledby="recent-title">
+    <h2 id="recent-title">Recent scans</h2>
+    <div class="card table-wrap">
+      <table><thead><tr><th>Type</th><th>Input</th><th>Result</th><th>When</th></tr></thead>
+        <tbody id="recent-body"><tr><td colspan="4" class="empty">Loading&hellip;</td></tr></tbody></table>
+    </div>
+  </section>
+</main>
+<footer>ScamShield AI &mdash; a risk-assessment assistant. It cannot guarantee that a link or message is safe.</footer>
+<script src="js/app.js"></script>
+<script src="js/scanner.js"></script>
+</body>
+</html>

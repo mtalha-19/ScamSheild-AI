@@ -1,0 +1,22 @@
+services:
+  - type: web
+    name: scamshield-ai
+    runtime: python
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn backend.app.main:app --host 0.0.0.0 --port $PORT --proxy-headers --forwarded-allow-ips="*"
+    healthCheckPath: /api/health
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.8
+      - key: ENVIRONMENT
+        value: production
+      - key: USE_STUBS
+        value: "false"
+      - key: DATABASE_URL
+        value: sqlite:///./scamshield.db
+      - key: VIRUSTOTAL_API_KEY
+        sync: false
+      - key: LLM_PROVIDER
+        value: none
+      - key: LLM_API_KEY
+        sync: false
